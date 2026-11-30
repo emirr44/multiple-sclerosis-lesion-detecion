@@ -1,1 +1,3 @@
-
+- **Baseline:** intensity threshold on FLAIR z-scored within the brain mask; connected components smaller than 3 voxels removed; threshold chosen by cross-validation on the training patients.
+- **Reference:** 3D full-resolution nnU-Net trained on FLAIR, T1-w and T2-w with the same patient-grouped cross-validation, applied to the full volume with sliding-window inference.
+- **Proposed:** the same nnU-Net as candidate generator at a lower threshold for higher recall, followed by a 3D classifier that scores multi-modal crops around each predicted lesion component and removes false positives.
